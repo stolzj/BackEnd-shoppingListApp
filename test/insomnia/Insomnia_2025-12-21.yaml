@@ -1,0 +1,285 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: backend-shopping
+meta:
+  id: wrk_a9ff16e1d8114fc89a6636a3e0d2f216
+  created: 1766318312269
+  modified: 1766318312269
+  description: ""
+collection:
+  - name: shoppingList
+    meta:
+      id: fld_baba0b8874784f94a5ec330c25ece222
+      created: 1766318312271
+      modified: 1766318312271
+      sortKey: -1766318312271
+      description: ""
+    children:
+      - url: "{{ _.baseUrl }}/shoppingList/create"
+        name: shoppingList/create
+        meta:
+          id: req_32a7e96ff6c04f02849255af1233bac5
+          created: 1766318312273
+          modified: 1766318312273
+          isPrivate: false
+          description: ""
+          sortKey: -1766318312273
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "My first list"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: x-profile
+            value: "{{ _.profile }}"
+          - name: x-user-id
+            value: "{{ _.userId }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/shoppingList/get?id={{ _.listId }}"
+        name: shoppingList/get
+        meta:
+          id: req_e626a15f654842c784872a239c4e1b1b
+          created: 1766318312274
+          modified: 1766319739896
+          isPrivate: false
+          description: ""
+          sortKey: -1766318312274
+        method: GET
+        headers:
+          - name: x-profile
+            value: "{{ _.profile }}"
+          - name: x-user-id
+            value: "{{ _.userId }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/shoppingList/list?pageIndex=0&pageSize=20"
+        name: shoppingList/list
+        meta:
+          id: req_bf44dd390b404235b31e7fe02c692652
+          created: 1766318312275
+          modified: 1766320076371
+          isPrivate: false
+          description: ""
+          sortKey: -1766318312275
+        method: GET
+        headers:
+          - name: x-profile
+            value: "{{ _.profile }}"
+          - name: x-user-id
+            value: "{{ _.userId }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/shoppingList/update"
+        name: shoppingList/update
+        meta:
+          id: req_ac83db95993444b5b8645a41916db39f
+          created: 1766318312276
+          modified: 1766318312276
+          isPrivate: false
+          description: ""
+          sortKey: -1766318312276
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "id": "{{ _.listId }}",
+              "title": "Renamed list",
+              "archived": false
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: x-profile
+            value: "{{ _.profile }}"
+          - name: x-user-id
+            value: "{{ _.userId }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/shoppingList/delete"
+        name: shoppingList/delete
+        meta:
+          id: req_27e5b37040184c94875ecff30f83ec3f
+          created: 1766318312277
+          modified: 1766318312277
+          isPrivate: false
+          description: ""
+          sortKey: -1766318312277
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "id": "{{ _.listId }}"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: x-profile
+            value: "{{ _.profile }}"
+          - name: x-user-id
+            value: "{{ _.userId }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/shoppingList/addItem"
+        name: shoppingList/addItem
+        meta:
+          id: req_5de6086e619d407599685152828578fe
+          created: 1766318312278
+          modified: 1766318312278
+          isPrivate: false
+          description: ""
+          sortKey: -1766318312278
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "listId": "{{ _.listId }}",
+              "productName": "Milk",
+              "quantity": 1,
+              "unit": "l",
+              "tags": ["dairy"]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: x-profile
+            value: "{{ _.profile }}"
+          - name: x-user-id
+            value: "{{ _.userId }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: invitation
+    meta:
+      id: fld_6ce8f68a45614f15a4112889ec231a56
+      created: 1766318312279
+      modified: 1766318312279
+      sortKey: -1766318312279
+      description: ""
+    children:
+      - url: "{{ _.baseUrl }}/invitation/send"
+        name: invitation/send
+        meta:
+          id: req_511a9aededf34f1eafb715ec293300ce
+          created: 1766318312279
+          modified: 1766318312279
+          isPrivate: false
+          description: ""
+          sortKey: -1766318312279
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "listId": "{{ _.listId }}",
+              "email": "friend@example.com",
+              "role": "viewer",
+              "message": "Join my list"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: x-profile
+            value: "{{ _.profile }}"
+          - name: x-user-id
+            value: "{{ _.userId }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/invitation/accept"
+        name: invitation/accept
+        meta:
+          id: req_916eba81c1674040b6e30ff7d7b4c6e1
+          created: 1766318312280
+          modified: 1766318312280
+          isPrivate: false
+          description: ""
+          sortKey: -1766318312280
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "token": "{{ _.inviteToken }}"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: x-profile
+            value: "{{ _.profile }}"
+          - name: x-user-id
+            value: "{{ _.userId }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_bfb13c2f377ae6836b84fe6e4c9f18b2383bb0dd
+    created: 1766318312285
+    modified: 1766318312285
+environments:
+  name: Base Environment
+  meta:
+    id: env_6b20f7298ed14522b95b3fc364bda3d4
+    created: 1766318312271
+    modified: 1766320581321
+    isPrivate: false
+  data:
+    baseUrl: http://localhost:3000
+    listId: ""
+    profile: Users
+    userId: mock-user
+    inviteToken: ""

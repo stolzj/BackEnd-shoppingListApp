@@ -1,6 +1,9 @@
+require("dotenv").config();
+
 const express = require("express");
 const shoppingListRoutes = require("./src/routes/shoppingList");
 const invitationRoutes = require("./src/routes/invitation");
+const { connectDb } = require("./src/db");
 
 const app = express();
 
@@ -13,7 +16,17 @@ app.get("/", (req, res) => {
 app.use("/shoppingList", shoppingListRoutes);
 app.use("/invitation", invitationRoutes);
 
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+const PORT = Number(process.env.PORT || 3000);
+
+(async () => {
+  try {
+    await connectDb();
+
+    app.listen(PORT, () => {
+      console.log(`Server running on http://localhost:${PORT}`);
+    });
+  } catch (err) {
+    console.error("Failed to connect to MongoDB:", err.message);
+    process.exit(1);
+  }
+})();
