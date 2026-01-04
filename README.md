@@ -30,4 +30,10 @@
     √ happy day: owner deletes list (5 ms)
     √ alternative: invalid id -> 400 common/invalidId (3 ms)
     √ alternative: member (not owner) cannot delete -> 403 delete/forbidden (4 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        1.281 s, estimated 2 s
+Ran all test suites.
 ```
