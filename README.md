@@ -1,5 +1,3 @@
-# Backend Shopping
-
 ## Install
 `npm install`
 
@@ -10,6 +8,7 @@
 `npm test`
 
 ### Expected npm test results
+```
   shoppingList/create (POST /shoppingList/create)
     √ happy day: creates list owned by caller (29 ms)
     √ alternative: invalid dtoIn (missing title) -> 400 invalidDtoIn (13 ms)
@@ -31,3 +30,4 @@
     √ happy day: owner deletes list (5 ms)
     √ alternative: invalid id -> 400 common/invalidId (3 ms)
     √ alternative: member (not owner) cannot delete -> 403 delete/forbidden (4 ms)
+```
